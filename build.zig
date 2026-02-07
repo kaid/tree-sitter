@@ -22,7 +22,10 @@ pub fn build(b: *std.Build) !void {
     if (amalgamated) {
         lib.root_module.addCSourceFile(.{
             .file = b.path("lib/src/lib.c"),
-            .flags = &.{"-std=c11"},
+            .flags = &.{
+                "-std=c11",
+                "-fno-sanitize=undefined",
+            },
         });
     } else {
         const files = try findSourceFiles(b);
@@ -30,7 +33,10 @@ pub fn build(b: *std.Build) !void {
         lib.root_module.addCSourceFiles(.{
             .root = b.path("lib/src"),
             .files = files,
-            .flags = &.{"-std=c11"},
+            .flags = &.{
+                "-std=c11",
+                "-fno-sanitize=undefined",
+            },
         });
     }
 
